@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADO Requirements Reviewer — 1ASM Salesforce</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-size:15px;color:#2C2C2A;background:#F7F6F4;line-height:1.65;}
+.site-header{background:#4A1F5C;padding:0 16px;height:52px;display:flex;align-items:center;justify-content:space-between;}
+.wordmark{font-size:17px;font-weight:700;color:#fff;letter-spacing:-0.5px;}
+.hdr-badge{background:#00B2A9;color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;}
+.hero{background:linear-gradient(160deg,#5C2D6E 0%,#4A1F5C 60%,#3A1548 100%);padding:22px 16px 18px;}
+.hero h1{font-size:18px;font-weight:700;color:#fff !important;margin-bottom:4px;}
+.hero p{font-size:12px;color:rgba(255,255,255,0.75) !important;max-width:580px;}
+.hero-pill{display:inline-block;margin-top:10px;background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:6px;padding:4px 10px;font-size:10px;}
+@media(min-width:600px){
+  .site-header{padding:0 32px;height:56px;}
+  .wordmark{font-size:18px;}
+  .hdr-badge{font-size:11px;}
+  .hero{padding:28px 32px 24px;}
+  .hero h1{font-size:22px;}
+  .hero p{font-size:13px;}
+}
+.wrap{max-width:100%;margin:0;padding:0 16px;}
+@media(min-width:600px){.wrap{padding:0 24px;}}
+@media(min-width:900px){.wrap{padding:0 40px;}}
+
+/* Upload */
+.sec-hdr{border-left:4px solid #5C2D6E;padding-left:12px;margin:24px 0 14px;}
+.sec-hdr h2{font-size:16px;font-weight:600;color:#4A1F5C;}
+.sec-hdr p{font-size:12px;color:#888780;margin-top:2px;}
+.upload-zone{background:#fff;border:2px dashed #EDEBE8;border-radius:8px;padding:24px;text-align:center;cursor:pointer;transition:border-color 0.2s;}
+.upload-zone:hover,.upload-zone.drag{border-color:#5C2D6E;}
+.upload-zone h3{font-size:14px;font-weight:600;color:#4A1F5C;margin-bottom:4px;}
+.upload-zone p{font-size:12px;color:#888780;margin-bottom:12px;}
+.col-tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+.col-tag{background:#F0E8F5;color:#4A1F5C;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;}
+input[type="file"]{display:none;}
+.paste-box{background:#fff;border:1px solid #EDEBE8;border-radius:8px;padding:20px;margin-top:12px;}
+.eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#888780;margin-bottom:6px;}
+.fmt-hint{font-size:11px;color:#888780;margin-bottom:10px;}
+textarea{width:100%;height:100px;border:1px solid #EDEBE8;border-radius:6px;padding:10px;font-size:12px;font-family:"Courier New",monospace;resize:vertical;color:#2C2C2A;background:#F7F6F4;}
+textarea:focus{outline:none;border-color:#8C5FA0;}
+.btn{padding:8px 18px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s;}
+.btn-primary{background:#00B2A9;color:#fff;}
+.btn-primary:hover{background:#009B93;}
+.btn-secondary{background:transparent;color:#4A1F5C;border:1.5px solid #4A1F5C;}
+.btn-secondary:hover{background:#F0E8F5;}
+.btn-ghost{background:transparent;color:#888780;border:1px solid #EDEBE8;}
+.btn-ghost:hover{background:#F7F6F4;}
+.btn-success{background:#1B5E20;color:#fff;}
+.btn-success:hover{background:#155218;}
+.btn-warn-btn{background:#8A5700;color:#fff;}
+.btn-warn-btn:hover{background:#7a4c00;}
+.btn-danger{background:#9A2520;color:#fff;}
+.btn-danger:hover{background:#7f1e1a;}
+.btn-sm{padding:5px 12px;font-size:12px;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
+
+/* Delegation bar */
+.deleg-bar{background:#fff;border:1px solid #EDEBE8;border-radius:8px;padding:12px 16px;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.d-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:#888780;}
+.deleg-chip{display:flex;align-items:center;gap:5px;background:#F7F6F4;border:1px solid #EDEBE8;border-radius:20px;padding:3px 10px;font-size:12px;}
+.deleg-chip .d-area{font-weight:600;color:#4A1F5C;}
+.deleg-chip .d-person{color:#888780;}
+
+/* Filters */
+.filter-bar{background:#fff;border:1px solid #EDEBE8;border-radius:8px;padding:12px 16px;margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;}
+.filter-group{display:flex;flex-direction:column;gap:4px;}
+.filter-group label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:#888780;}
+select{border:1px solid #EDEBE8;border-radius:6px;padding:6px 10px;font-size:13px;font-family:inherit;color:#2C2C2A;background:#F7F6F4;cursor:pointer;}
+select:focus{outline:none;border-color:#8C5FA0;}
+
+/* Tabs */
+.tabs{display:flex;border-bottom:2px solid #EDEBE8;margin-top:20px;}
+.tab{padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;color:#888780;}
+.tab.active{color:#4A1F5C;border-bottom-color:#4A1F5C;}
+.tab .cnt{background:#F0E8F5;color:#4A1F5C;font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:5px;}
+.tab.t-pile .cnt{background:#FFF3CD;color:#8A5700;}
+.tab.t-done .cnt{background:#E8F5E9;color:#1B5E20;}
+
+/* Progress */
+.prog-row{display:flex;justify-content:space-between;margin:12px 0 4px;align-items:center;}
+.prog-row span{font-size:12px;color:#888780;}
+.prog-track{background:#EDEBE8;border-radius:4px;height:6px;overflow:hidden;margin-bottom:16px;}
+.prog-fill{height:6px;border-radius:4px;background:#00B2A9;transition:width 0.4s;}
+
+/* ── SWIPE CARD DECK ── */
+.deck-wrap{position:relative;height:560px;margin-bottom:16px;}
+.deck-counter{text-align:center;font-size:12px;color:#888780;margin-bottom:10px;}
+
+.swipe-card{
+  position:absolute;top:0;left:0;right:0;
+  background:#fff;border:1px solid #EDEBE8;border-radius:12px;
+  overflow:hidden;
+  transition:transform 0.35s cubic-bezier(.25,.46,.45,.94), opacity 0.3s;
+  cursor:grab;user-select:none;
+  box-shadow:0 2px 12px rgba(0,0,0,0.07);
+}
+.swipe-card:active{cursor:grabbing;}
+.swipe-card.behind{transform:scale(0.96) translateY(10px);z-index:0;pointer-events:none;}
+.swipe-card.front{z-index:2;}
+.swipe-card.exit-left{transform:translateX(-130%) rotate(-12deg) !important;opacity:0;transition:transform 0.4s ease,opacity 0.35s;}
+.swipe-card.exit-right{transform:translateX(130%) rotate(12deg) !important;opacity:0;transition:transform 0.4s ease,opacity 0.35s;}
+.swipe-card.exit-up{transform:translateY(-120%) !important;opacity:0;transition:transform 0.35s ease,opacity 0.3s;}
+
+/* Swipe hint overlays */
+.swipe-hint{position:absolute;top:20px;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity 0.15s;z-index:10;}
+.hint-done{left:20px;background:#E8F5E9;color:#1B5E20;border:2px solid #1B5E20;}
+.hint-pile{right:20px;background:#FFF3CD;color:#8A5700;border:2px solid #8A5700;}
+.hint-skip{left:50%;transform:translateX(-50%);background:#EDEBE8;color:#5F5E5A;border:2px solid #5F5E5A;}
+
+.card-top{background:#F7F6F4;padding:10px 16px;border-bottom:1px solid #EDEBE8;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ado-id{font-size:12px;font-weight:700;color:#4A1F5C;background:#F0E8F5;padding:2px 10px;border-radius:20px;}
+.area-tag{font-size:11px;color:#888780;}
+.owner-chip{font-size:11px;font-weight:600;background:#E0F6F5;color:#007A74;padding:2px 9px;border-radius:20px;}
+.owner-na{background:#EDEBE8;color:#5F5E5A;}
+.sf-pill{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;margin-left:auto;}
+.sf-native{background:#E8F5E9;color:#1B5E20;}
+.sf-config{background:#FFF3CD;color:#8A5700;}
+.sf-custom{background:#FDECEA;color:#9A2520;}
+.sf-outside{background:#F0E8F5;color:#4A1F5C;}
+.dup-banner{background:#FFF3CD;border-left:3px solid #8A5700;padding:7px 14px;font-size:12px;color:#5a3e00;}
+.dup-banner strong{font-weight:700;}
+
+.card-body{padding:16px;overflow-y:auto;max-height:420px;}
+.lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:#888780;display:block;margin-bottom:3px;}
+.card-text{font-size:13px;line-height:1.6;color:#2C2C2A;margin-bottom:12px;white-space:pre-wrap;}
+.card-title{font-size:14px;font-weight:600;color:#4A1F5C;margin-bottom:10px;}
+
+.score-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.score-pill{font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;}
+.s-poor{background:#FDECEA;color:#9A2520;border:1px solid #f5c6c6;}
+.s-fair{background:#FFF3CD;color:#8A5700;border:1px solid #f5dfa0;}
+.score-note{font-size:12px;color:#888780;flex:1;}
+.issues-wrap{margin-bottom:10px;}
+.issue{display:flex;gap:8px;padding:7px 10px;border-radius:6px;margin-bottom:4px;font-size:12px;line-height:1.5;}
+.i-err{background:#FDECEA;border-left:3px solid #9A2520;color:#6e1a1a;}
+.i-warn{background:#FFF3CD;border-left:3px solid #8A5700;color:#5a3e00;}
+.i-ok{background:#E8F5E9;border-left:3px solid #1B5E20;color:#0d3b22;}
+.i-ico{flex-shrink:0;font-weight:700;font-size:11px;line-height:1.7;}
+.rewrite-box{background:#F0E8F5;border-left:3px solid #5C2D6E;border-radius:6px;padding:10px 12px;margin:8px 0;}
+.rewrite-box .lbl{color:#5C2D6E;}
+.rewrite-box p{font-size:12px;font-style:italic;color:#4A1F5C;line-height:1.6;}
+
+/* Regen */
+.regen-panel{border:1px solid #EDEBE8;border-radius:6px;margin-top:10px;overflow:hidden;}
+.regen-header{background:#F7F6F4;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-bottom:1px solid #EDEBE8;}
+.regen-header span{font-size:12px;font-weight:600;color:#4A1F5C;}
+.regen-body{padding:12px;display:none;}
+.regen-body.open{display:block;}
+.regen-field{margin-bottom:8px;}
+.regen-field label{font-size:11px;font-weight:600;color:#888780;display:block;margin-bottom:3px;}
+.regen-field textarea{height:60px;font-family:inherit;font-size:12px;}
+.regen-out{background:#F0E8F5;border-left:3px solid #5C2D6E;border-radius:6px;padding:10px 12px;margin-top:8px;font-size:12px;color:#4A1F5C;line-height:1.6;display:none;white-space:pre-wrap;}
+.regen-out.show{display:block;}
+
+/* Loading state for card */
+.loading-body{padding:32px;text-align:center;color:#888780;font-size:13px;}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid #EDEBE8;border-top-color:#4A1F5C;border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-right:6px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* Action buttons below deck */
+.action-row{display:flex;justify-content:center;gap:16px;margin-bottom:12px;align-items:center;}
+.act-btn{width:56px;height:56px;border-radius:50%;border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 2px 8px rgba(0,0,0,0.12);}
+.act-btn:hover{transform:scale(1.1);box-shadow:0 4px 16px rgba(0,0,0,0.18);}
+.act-btn:active{transform:scale(0.95);}
+.act-done{background:#E8F5E9;color:#1B5E20;}
+.act-pile{background:#FFF3CD;color:#8A5700;}
+.act-skip{background:#EDEBE8;color:#5F5E5A;}
+.act-label{font-size:10px;font-weight:600;text-align:center;color:#888780;margin-top:4px;}
+.act-col{display:flex;flex-direction:column;align-items:center;}
+.swipe-hint-row{display:flex;justify-content:center;gap:32px;font-size:11px;color:#888780;margin-bottom:8px;}
+.swipe-hint-row span{display:flex;align-items:center;gap:4px;}
+
+/* Pile/Done list */
+.list-card{background:#fff;border:1px solid #EDEBE8;border-radius:8px;padding:12px 16px;margin-bottom:8px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.list-card-info{flex:1;}
+.list-card-info .lc-id{font-size:12px;font-weight:700;color:#4A1F5C;}
+.list-card-info .lc-title{font-size:13px;color:#2C2C2A;margin-top:2px;}
+.list-card-info .lc-area{font-size:11px;color:#888780;}
+.empty{text-align:center;padding:40px 24px;color:#888780;}
+.empty h3{font-size:15px;font-weight:600;color:#4A1F5C;margin-bottom:6px;}
+
+.site-footer{background:#2C2C2A;color:rgba(255,255,255,0.5);padding:20px 32px;font-size:12px;display:flex;justify-content:space-between;align-items:center;margin-top:40px;}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="wordmark">ASM</div>
+  <span class="hdr-badge">SI PROGRAM · SALESFORCE</span>
+</div>
+<div class="hero">
+  <h1 style="color:#fff !important;">ADO Requirements Reviewer</h1>
+  <p style="color:rgba(255,255,255,0.75) !important;">Swipe through your ADO items one by one. ✓ Done · ⏳ Review later · → Skip. Only Poor and Fair items shown.</p>
+  <span class="hero-pill">Trans4m 2.0 · 1ASM Salesforce Workstream · Internal</span>
+</div>
+
+<div class="wrap">
+
+  <!-- INPUT -->
+  <div id="input-section">
+    <div class="sec-hdr"><h2>Load your requirements</h2><p>CSV or paste — ADO ID · Area Path · Title · Description/User Story · Acceptance Criteria</p></div>
+    <div class="upload-zone" id="drop-zone" onclick="document.getElementById('csvFile').click()">
+      <h3>Drop your ADO extract here</h3>
+      <p>CSV or tab-separated file</p>
+      <div class="col-tags">
+        <span class="col-tag">ADO ID</span><span class="col-tag">Area Path</span><span class="col-tag">Title</span><span class="col-tag">Description</span><span class="col-tag">Acceptance Criteria</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" type="button">Browse file</button>
+      <input type="file" id="csvFile" accept=".csv,.txt,.tsv">
+    </div>
+    <div class="paste-box">
+      <div class="eyebrow">Or paste data</div>
+      <p class="fmt-hint">ADO_ID, Area_Path, Title, Description, Acceptance_Criteria — one row per line</p>
+      <textarea id="pasteInput" placeholder="ADO-201,1ASM/Sales/Opportunity,Track customer activities,As a sales rep I want to quickly identify BOM changes,The system should allow users to quickly identify BOM changes.
+ADO-202,1ASM/Sales/CPQ,Generate forecast report,As a sales manager I want accurate forecasting,The system shall process validate and notify users of all forecast changes across all systems.
+ADO-203,1ASM/Sales/Account,View account health,As an account manager I want to see customer health,When an account manager opens an account record the system shall display the account health score from last 90 days with a colour coded indicator updated daily."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="parsePaste()">Analyse requirements</button>
+        <button class="btn btn-ghost btn-sm" onclick="loadDemo()">Load demo data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW -->
+  <div id="review-section" style="display:none;">
+
+    <div class="sec-hdr" style="margin-top:20px;"><h2>Area ownership</h2></div>
+    <div class="deleg-bar">
+      <span class="d-label">Owner</span>
+      <span class="deleg-chip"><span class="d-area">Forecast</span><span class="d-person">Freddie</span></span>
+      <span class="deleg-chip"><span class="d-area">Account</span><span class="d-person">Sze Yoong</span></span>
+      <span class="deleg-chip"><span class="d-area">Opportunity</span><span class="d-person">Megan</span></span>
+      <span class="deleg-chip"><span class="d-area">Quote</span><span class="d-person">Pooja</span></span>
+      <span class="deleg-chip"><span class="d-area">Reporting</span><span class="d-person">Megan</span></span>
+      <span class="deleg-chip"><span class="d-area">Order</span><span class="d-person">Sze Yoong</span></span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label>Owner</label>
+        <select id="filterOwner" onchange="applyFilters()">
+          <option value="">All</option>
+          <option>Freddie</option><option>Sze Yoong</option><option>Megan</option><option>Pooja</option><option>N/A</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Area path</label>
+        <select id="filterArea" onchange="applyFilters()"><option value="">All areas</option></select>
+      </div>
+      <div class="filter-group">
+        <label>SF feasibility</label>
+        <select id="filterSF" onchange="applyFilters()">
+          <option value="">All</option><option>Native</option><option>Config</option><option>Custom</option><option>Outside SF</option>
+        </select>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Clear</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" id="tab-review" onclick="switchTab('review')">Needs action <span class="cnt" id="cnt-review">0</span></div>
+      <div class="tab t-pile" id="tab-pile" onclick="switchTab('pile')">Review later <span class="cnt" id="cnt-pile">0</span></div>
+      <div class="tab t-done" id="tab-done" onclick="switchTab('done')">Done <span class="cnt" id="cnt-done">0</span></div>
+    </div>
+
+    <div class="prog-row">
+      <span id="prog-text">0 of 0 actioned</span>
+      <span id="dup-text" style="color:#8A5700;"></span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+
+    <!-- SWIPE DECK -->
+    <div id="swipe-section">
+      <div class="deck-counter" id="deck-counter"></div>
+      <div class="swipe-hint-row">
+        <span>← swipe or ✓ Done</span>
+        <span>↑ Skip</span>
+        <span>⏳ Pile or swipe →</span>
+      </div>
+      <div class="deck-wrap" id="deck-wrap"></div>
+      <div class="action-row">
+        <div class="act-col">
+          <button class="act-btn act-done" onclick="action('done')" title="Reviewed">✓</button>
+          <div class="act-label">Done</div>
+        </div>
+        <div class="act-col">
+          <button class="act-btn act-skip" onclick="action('skip')" title="Skip for now">→</button>
+          <div class="act-label">Skip</div>
+        </div>
+        <div class="act-col">
+          <button class="act-btn act-pile" onclick="action('pile')" title="Review later">⏳</button>
+          <div class="act-label">Later</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILE / DONE LIST -->
+    <div id="list-section" style="display:none;">
+      <div id="list-container"></div>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:40px;margin-top:8px;">
+      <button class="btn btn-ghost btn-sm" onclick="resetAll()">↩ Start over</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="site-footer">
+  <span>ASM — Trans4m 2.0 · Salesforce Workstream · Requirements Reviewer</span>
+  <span>Internal use only</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+const EP="https://api.anthropic.com/v1/messages", MDL="claude-sonnet-4-20250514";
+const DELEG={forecast:"Freddie",account:"Sze Yoong",opportunity:"Megan",quote:"Pooja",reporting:"Megan",order:"Sze Yoong"};
+
+const SYS=`You are a Salesforce requirements quality reviewer for the 1ASM SI programme at ASM International NV (semiconductor equipment manufacturer).
+ASM is implementing: Salesforce Manufacturing Cloud (Sales), Revenue Cloud (CPQ), MuleSoft.
+In-scope: Accounts/Contacts, Opportunities (OPY_1–OPY_5), Quotes (QTE_1–QTE_4b), Orders (ORD_1–ORD_5), CPQ Config/Pricing/Approval, Sales Agreements (Manufacturing Cloud), Forecasting, Lead Management.
+Out of scope: Kinaxis, Teamcenter/PLM, S/4HANA/ERP, BW/BI data layer, Einstein AI (not in licensed SKU — flag any AI/predictive/recommendation features as Outside SF).
+Golden rules: 1) Clear trigger, 2) Measurable outcome (time/volume/threshold/state), 3) Scope boundary defined, 4) Single behaviour only, 5) No vague verbs (support/allow/enable/improve/quickly/easily/user-friendly), 6) SF feasibility.
+Return ONLY valid JSON, no markdown, no backticks:
+{"score":"Poor","sf_feasibility":"Config","sf_note":"One sentence on SF feasibility.","issues":[{"type":"error","text":"Issue with fix."},{"type":"warn","text":"Issue."},{"type":"ok","text":"What is good."}],"rewritten_ac":"Rewritten AC if Poor or Fair using: When [trigger] the system shall [action] within [metric] for [scope]. Else empty string."}`;
+
+const REGEN_SYS=`You are a Salesforce BA improving ADO work items for 1ASM SF programme (Manufacturing Cloud, Revenue Cloud/CPQ). Apply golden rules: clear trigger, single behaviour, measurable outcome, scope-locked, no vague verbs. Format ACs as: When [trigger], the system shall [action] within [measurable metric], for [clearly scoped items]. Return plain text only, no JSON, no markdown.`;
+
+let reqs=[],statuses={},dupMap={},queue=[],qIdx=0,currentTab='review',activeFilters={owner:'',area:'',sf:''};
+
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function stripHtml(s){
+  if(!s)return'';
+  const d=document.createElement('div');d.innerHTML=s;
+  d.querySelectorAll('div,p,br,li').forEach(el=>el.insertAdjacentText('beforebegin',el.tagName==='BR'?'\n':'\n'));
+  return d.textContent.replace(/\n{3,}/g,'\n\n').replace(/[ \t]+/g,' ').trim();
+}
+function getOwner(area){
+  if(!area)return'N/A';
+  const l=area.toLowerCase();
+  for(const[k,v]of Object.entries(DELEG)){if(l.includes(k))return v;}
+  return'N/A';
+}
+function findDups(list){
+  const norm=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+  const acMap={},stMap={},dups={};
+  list.forEach(r=>{
+    const na=norm(r.ac),ns=norm(r.story);
+    if(na.length>20){if(acMap[na]){(dups[r.id]=dups[r.id]||[]).push({type:'AC',with:acMap[na]});(dups[acMap[na]]=dups[acMap[na]]||[]).push({type:'AC',with:r.id});}else acMap[na]=r.id;}
+    if(ns.length>20){if(stMap[ns]){(dups[r.id]=dups[r.id]||[]).push({type:'User Story',with:stMap[ns]});(dups[stMap[ns]]=dups[stMap[ns]]||[]).push({type:'User Story',with:r.id});}else stMap[ns]=r.id;}
+  });
+  return dups;
+}
+
+function loadDemo(){
+  document.getElementById('pasteInput').value=`ADO-201,1ASM/Sales/Opportunity,Track customer activities,As a sales rep I want to quickly identify BOM changes,The system should allow users to quickly identify BOM changes.
+ADO-202,1ASM/Sales/CPQ,Generate forecast report,As a sales manager I want accurate forecasting,The system shall process validate and notify users of all forecast changes across all systems.
+ADO-203,1ASM/Sales/Account,View account health,As an account manager I want to see customer health,When an account manager opens an account record the system shall display the account health score from last 90 days with colour coded indicator updated daily.
+ADO-204,1ASM/Sales/Order,Manage sales orders,As a sales ops user I want orders to be easy,The system should support order management and allow users to improve productivity.`;
+}
+
+function parsePaste(){
+  const raw=document.getElementById('pasteInput').value.trim();if(!raw)return;
+  const p=Papa.parse(raw,{skipEmptyLines:true,delimiter:""});
+  reqs=p.data.map(r=>({id:(r[0]||'').trim(),area:(r[1]||'').trim(),title:stripHtml(r[2]),story:stripHtml(r[3]),ac:stripHtml(r[4]),analysis:null,status:'pending'})).filter(r=>r.id);
+  if(!reqs.length){alert("Could not parse — check format.");return;}
+  initReview();
+}
+
+document.getElementById('csvFile').addEventListener('change',function(e){
+  const file=e.target.files[0];if(!file)return;
+  Papa.parse(file,{header:true,skipEmptyLines:true,complete:function(res){
+    const data=res.data,keys=Object.keys(data[0]||{});
+    const find=hints=>keys.find(k=>hints.some(h=>k.toLowerCase().replace(/[\s_-]/g,'').includes(h.replace(/[\s_-]/g,''))));
+    const idc=find(['adoid','id','workitem','number']),apc=find(['areapath','area']),
+          tc=find(['title','name','summary']),sc=find(['description','story','userstory']),acc=find(['acceptance','criteria']);
+    reqs=data.map(row=>({
+      id:(row[idc]||row[keys[0]]||'').toString().trim(),area:(row[apc]||row[keys[1]]||'').trim(),
+      title:stripHtml(row[tc]||row[keys[2]]||''),story:stripHtml(row[sc]||row[keys[3]]||''),
+      ac:stripHtml(row[acc]||row[keys[4]]||''),analysis:null,status:'pending'
+    })).filter(r=>r.id);
+    initReview();
+  }});
+});
+const dz=document.getElementById('drop-zone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');const f=e.dataTransfer.files[0];if(f){document.getElementById('csvFile').files=e.dataTransfer.files;document.getElementById('csvFile').dispatchEvent(new Event('change'));}});
+
+function initReview(){
+  statuses={};dupMap=findDups(reqs);
+  reqs.forEach(r=>{statuses[r.id]='pending';});
+  const areas=[...new Set(reqs.map(r=>r.area).filter(Boolean))].sort();
+  const sel=document.getElementById('filterArea');
+  sel.innerHTML='<option value="">All areas</option>'+areas.map(a=>`<option>${esc(a)}</option>`).join('');
+  document.getElementById('input-section').style.display='none';
+  document.getElementById('review-section').style.display='block';
+  buildQueue();
+  analyseNext();
+}
+
+function getFilteredPending(){
+  return reqs.filter(r=>{
+    if(r.analysis&&r.analysis.score==='Good')return false;
+    if(statuses[r.id]!=='pending')return false;
+    if(activeFilters.owner){const o=getOwner(r.area);if(o!==activeFilters.owner)return false;}
+    if(activeFilters.area&&r.area!==activeFilters.area)return false;
+    if(activeFilters.sf&&r.analysis&&r.analysis.sf_feasibility!==activeFilters.sf)return false;
+    return true;
+  });
+}
+
+function buildQueue(){
+  queue=getFilteredPending();
+  qIdx=0;
+  updateCounts();
+  if(currentTab==='review'){renderDeck();}
+}
+
+function applyFilters(){
+  activeFilters.owner=document.getElementById('filterOwner').value;
+  activeFilters.area=document.getElementById('filterArea').value;
+  activeFilters.sf=document.getElementById('filterSF').value;
+  buildQueue();
+}
+function clearFilters(){
+  document.getElementById('filterOwner').value='';
+  document.getElementById('filterArea').value='';
+  document.getElementById('filterSF').value='';
+  activeFilters={owner:'',area:'',sf:''};
+  buildQueue();
+}
+
+function switchTab(t){
+  currentTab=t;
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  if(t==='review'){
+    document.getElementById('swipe-section').style.display='block';
+    document.getElementById('list-section').style.display='none';
+    buildQueue();
+  } else {
+    document.getElementById('swipe-section').style.display='none';
+    document.getElementById('list-section').style.display='block';
+    renderList(t);
+  }
+}
+
+function updateCounts(){
+  const actionable=reqs.filter(r=>!r.analysis||r.analysis.score!=='Good');
+  const rv=actionable.filter(r=>statuses[r.id]==='pending');
+  const pl=actionable.filter(r=>statuses[r.id]==='pile');
+  const dn=actionable.filter(r=>statuses[r.id]==='done');
+  document.getElementById('cnt-review').textContent=rv.length;
+  document.getElementById('cnt-pile').textContent=pl.length;
+  document.getElementById('cnt-done').textContent=dn.length;
+  const tot=actionable.length,done=dn.length+pl.length;
+  const pct=tot?Math.round(done/tot*100):0;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=`${done} of ${tot} actioned (${pct}%)`;
+  const dc=Object.keys(dupMap).length;
+  document.getElementById('dup-text').textContent=dc?`⚠ ${dc} possible duplicate${dc>1?'s':''}`:'' ;
+}
+
+/* ── SWIPE DECK ── */
+function renderDeck(){
+  const wrap=document.getElementById('deck-wrap');
+  wrap.innerHTML='';
+  const items=getFilteredPending();
+  if(!items.length){
+    const good=reqs.filter(r=>r.analysis&&r.analysis.score==='Good').length;
+    wrap.innerHTML=`<div class="empty"><h3>All caught up!</h3><p>${good?good+' item'+(good>1?'s':'')+' scored Good — no action needed.':''}</p></div>`;
+    document.getElementById('deck-counter').textContent='';
+    return;
+  }
+  // show top 2 cards
+  const show=items.slice(0,2);
+  show.reverse().forEach((req,i)=>{
+    const el=buildCardEl(req);
+    el.classList.add(i===0?'behind':'front');
+    wrap.appendChild(el);
+  });
+  document.getElementById('deck-counter').textContent=`${qIdx+1} of ${items.length} remaining`;
+  attachSwipe(wrap.querySelector('.front'));
+}
+
+function buildCardEl(req){
+  const a=req.analysis;
+  const owner=getOwner(req.area);
+  const sfCls=a?{Native:'sf-native',Config:'sf-config',Custom:'sf-custom','Outside SF':'sf-outside'}[a.sf_feasibility]||'sf-config':'';
+  const el=document.createElement('div');
+  el.className='swipe-card';
+  el.id='sc-'+req.id;
+
+  let html=`<div class="card-top">
+    <span class="ado-id">${esc(req.id)}</span>
+    <span class="area-tag">${esc(req.area)}</span>
+    <span class="owner-chip${owner==='N/A'?' owner-na':''}">${esc(owner)}</span>
+    ${a?`<span class="sf-pill ${sfCls}">${a.sf_feasibility}</span>`:''}
+  </div>
+  <span class="swipe-hint hint-done" id="sh-done-${req.id}">✓ Done</span>
+  <span class="swipe-hint hint-pile" id="sh-pile-${req.id}">⏳ Later</span>
+  <span class="swipe-hint hint-skip" id="sh-skip-${req.id}">→ Skip</span>
+  ${dupMap[req.id]?`<div class="dup-banner">⚠ Duplicate — ${dupMap[req.id].map(d=>`<strong>${d.type}</strong> matches <strong>${esc(d.with)}</strong>`).join(' · ')}</div>`:''}
+  <div class="card-body">
+    ${req.title?`<div class="card-title">${esc(req.title)}</div>`:''}
+    <span class="lbl">User story / description</span>
+    <p class="card-text">${esc(req.story)}</p>
+    <span class="lbl">Acceptance criteria</span>
+    <p class="card-text" id="ac-text-${req.id}">${esc(req.ac)}</p>`;
+
+  if(!a){
+    html+=`<div class="loading-body"><span class="spinner"></span>Analysing…</div>`;
+  } else {
+    const sc=a.score==='Poor'?'s-poor':'s-fair';
+    html+=`<div class="score-row"><span class="score-pill ${sc}">${a.score}</span><span class="score-note">${esc(a.sf_note)}</span></div>
+    <div class="issues-wrap">`;
+    a.issues.forEach(i=>{
+      const cls=i.type==='error'?'i-err':i.type==='warn'?'i-warn':'i-ok';
+      const ico=i.type==='error'?'✕':i.type==='warn'?'▲':'✓';
+      html+=`<div class="issue ${cls}"><span class="i-ico">${ico}</span><span>${esc(i.text)}</span></div>`;
+    });
+    html+=`</div>`;
+    if(a.rewritten_ac) html+=`<div class="rewrite-box"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;"><span class="lbl" style="margin-bottom:0;">Suggested AC rewrite</span><button class="copy-btn" id="cpbtn-${req.id}" onclick="copyText('${req.id}')">⎘ Copy</button></div><p id="ac-text-${req.id}"style="font-size:11px;font-style:italic;color:#4A1F5C;line-height:1.6;">${esc(a.rewritten_ac)}</p></div>`;
+    html+=`<div class="regen-panel">
+      <div class="regen-header" onclick="toggleRegen('rb-${req.id}')"><span>✏️ AI Regenerate</span><span style="font-size:11px;color:#888780;">expand</span></div>
+      <div class="regen-body" id="rb-${req.id}">
+        <div class="regen-field"><label>Improvement instructions</label><textarea id="ri-${req.id}" placeholder="e.g. Add trigger, make measurable, remove vague verbs…"></textarea></div>
+        <div class="btn-row" style="margin-top:0;">
+          <button class="btn btn-secondary btn-sm" onclick="regen('${req.id}','ac')">Regenerate AC</button>
+          <button class="btn btn-ghost btn-sm" onclick="regen('${req.id}','story')">Regenerate story</button>
+          <button class="btn btn-ghost btn-sm" onclick="regen('${req.id}','both')">Both</button>
+        </div>
+        <div class="regen-out" id="ro-${req.id}"></div>
+        <div id="rl-${req.id}" style="display:none;font-size:12px;color:#888780;margin-top:6px;"><span class="spinner"></span>Generating…</div>
+      </div>
+    </div>`;
+  }
+  html+=`</div>`;
+  el.innerHTML=html;
+  return el;
+}
+
+function patchFrontCard(req){
+  const el=document.getElementById('sc-'+req.id);
+  if(!el)return;
+  const a=req.analysis;if(!a)return;
+  if(a.score==='Good'){action('skip');return;}
+  const sfCls={Native:'sf-native',Config:'sf-config',Custom:'sf-custom','Outside SF':'sf-outside'}[a.sf_feasibility]||'sf-config';
+  // update SF pill
+  const top=el.querySelector('.card-top');
+  let pill=top.querySelector('.sf-pill');
+  if(!pill){pill=document.createElement('span');top.appendChild(pill);}
+  pill.className='sf-pill '+sfCls;pill.textContent=a.sf_feasibility;
+  // replace loading body
+  const body=el.querySelector('.card-body');
+  const lb=body.querySelector('.loading-body');if(!lb)return;
+  const sc=a.score==='Poor'?'s-poor':'s-fair';
+  let html=`<div class="score-row"><span class="score-pill ${sc}">${a.score}</span><span class="score-note">${esc(a.sf_note)}</span></div><div class="issues-wrap">`;
+  a.issues.forEach(i=>{
+    const cls=i.type==='error'?'i-err':i.type==='warn'?'i-warn':'i-ok';
+    const ico=i.type==='error'?'✕':i.type==='warn'?'▲':'✓';
+    html+=`<div class="issue ${cls}"><span class="i-ico">${ico}</span><span>${esc(i.text)}</span></div>`;
+  });
+  html+=`</div>`;
+  if(a.rewritten_ac) html+=`<div class="rewrite-box"><span class="lbl">Suggested AC rewrite</span><p>${esc(a.rewritten_ac)}</p></div>`;
+  html+=`<div class="regen-panel">
+    <div class="regen-header" onclick="toggleRegen('rb-${req.id}')"><span>✏️ AI Regenerate</span><span style="font-size:11px;color:#888780;">expand</span></div>
+    <div class="regen-body" id="rb-${req.id}">
+      <div class="regen-field"><label>Improvement instructions</label><textarea id="ri-${req.id}" placeholder="e.g. Add trigger, make measurable, remove vague verbs…"></textarea></div>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn btn-secondary btn-sm" onclick="regen('${req.id}','ac')">Regenerate AC</button>
+        <button class="btn btn-ghost btn-sm" onclick="regen('${req.id}','story')">Regenerate story</button>
+        <button class="btn btn-ghost btn-sm" onclick="regen('${req.id}','both')">Both</button>
+      </div>
+      <div class="regen-out" id="ro-${req.id}"></div>
+      <div id="rl-${req.id}" style="display:none;font-size:12px;color:#888780;margin-top:6px;"><span class="spinner"></span>Generating…</div>
+    </div>
+  </div>`;
+  lb.outerHTML=html;
+}
+
+/* ── SWIPE LOGIC ── */
+let dragging=false,startX=0,startY=0,curX=0,curY=0,frontEl=null;
+
+function attachSwipe(el){
+  if(!el)return;
+  frontEl=el;
+  el.addEventListener('mousedown',dragStart);
+  el.addEventListener('touchstart',dragStart,{passive:true});
+}
+
+function dragStart(e){
+  dragging=true;
+  const p=e.touches?e.touches[0]:e;
+  startX=p.clientX;startY=p.clientY;curX=0;curY=0;
+  document.addEventListener('mousemove',dragMove);
+  document.addEventListener('mouseup',dragEnd);
+  document.addEventListener('touchmove',dragMove,{passive:true});
+  document.addEventListener('touchend',dragEnd);
+}
+function dragMove(e){
+  if(!dragging||!frontEl)return;
+  const p=e.touches?e.touches[0]:e;
+  curX=p.clientX-startX;curY=p.clientY-startY;
+  const rot=curX*0.08;
+  frontEl.style.transform=`translateX(${curX}px) translateY(${curY}px) rotate(${rot}deg)`;
+  frontEl.style.transition='none';
+  // hints
+  const dh=frontEl.querySelector('[id^="sh-done-"]');
+  const ph=frontEl.querySelector('[id^="sh-pile-"]');
+  const sh=frontEl.querySelector('[id^="sh-skip-"]');
+  if(dh) dh.style.opacity=curX<-40?Math.min(1,(Math.abs(curX)-40)/60):'0';
+  if(ph) ph.style.opacity=curX>40?Math.min(1,(curX-40)/60):'0';
+  if(sh) sh.style.opacity=curY<-40?Math.min(1,(Math.abs(curY)-40)/60):'0';
+}
+function dragEnd(){
+  dragging=false;
+  document.removeEventListener('mousemove',dragMove);document.removeEventListener('mouseup',dragEnd);
+  document.removeEventListener('touchmove',dragMove);document.removeEventListener('touchend',dragEnd);
+  if(!frontEl)return;
+  frontEl.style.transition='';
+  if(curX<-80) action('done');
+  else if(curX>80) action('pile');
+  else if(curY<-80) action('skip');
+  else{frontEl.style.transform='';frontEl.querySelector&&['sh-done-','sh-pile-','sh-skip-'].forEach(p=>{const el=frontEl.querySelector(`[id^="${p}"]`);if(el)el.style.opacity='0';});}
+}
+
+function action(type){
+  const items=getFilteredPending();
+  if(!items.length)return;
+  const req=items[0];
+  if(type==='done') statuses[req.id]='done';
+  else if(type==='pile') statuses[req.id]='pile';
+  // skip leaves as pending, just moves to back
+  const wrap=document.getElementById('deck-wrap');
+  const front=wrap.querySelector('.front');
+  if(!front){renderDeck();updateCounts();return;}
+  const exitCls=type==='done'?'exit-left':type==='pile'?'exit-right':'exit-up';
+  front.classList.add(exitCls);
+  front.style.pointerEvents='none';
+  if(type==='skip'){
+    // move to end of queue
+    reqs.splice(reqs.indexOf(req),1);reqs.push(req);
+  }
+  setTimeout(()=>{updateCounts();renderDeck();},380);
+}
+
+function copyText(reqId){
+  const req=reqs.find(r=>r.id===reqId);if(!req)return;
+  navigator.clipboard.writeText(req.ac).then(()=>{
+    const btn=document.getElementById('cpbtn-'+reqId);
+    if(!btn)return;
+    btn.textContent='✓ Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='⎘ Copy AC';btn.classList.remove('copied');},2000);
+  }).catch(()=>{
+    // fallback for browsers that block clipboard
+    const el=document.getElementById('ac-text-'+reqId);if(!el)return;
+    const range=document.createRange();range.selectNodeContents(el);
+    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+  });
+}
+function toggleRegen(id){document.getElementById(id)&&document.getElementById(id).classList.toggle('open');}
+
+async function regen(reqId,mode){
+  const req=reqs.find(r=>r.id===reqId);if(!req)return;
+  const instr=(document.getElementById('ri-'+reqId)||{}).value||'';
+  const outEl=document.getElementById('ro-'+reqId);
+  const loadEl=document.getElementById('rl-'+reqId);
+  if(!outEl||!loadEl)return;
+  outEl.classList.remove('show');loadEl.style.display='block';
+  const target=mode==='ac'?'the Acceptance Criteria only':mode==='story'?'the User Story only':'both the User Story and Acceptance Criteria';
+  const msg=`Title: ${req.title}\nArea Path: ${req.area}\nCurrent User Story: ${req.story}\nCurrent AC: ${req.ac}\nInstruction: Rewrite ${target}.\nGuidance: ${instr||'Apply all golden rules — clear trigger, measurable outcome, remove vague language, single behaviour, scope-locked.'}\nReturn plain text only. Label sections if rewriting both (User Story: / Acceptance Criteria:).`;
+  try{
+    const resp=await fetch(EP,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MDL,max_tokens:800,system:REGEN_SYS,messages:[{role:"user",content:msg}]})});
+    const data=await resp.json();
+    outEl.textContent=data.content.map(c=>c.text||"").join("").trim();
+    outEl.classList.add('show');
+  }catch(e){outEl.textContent="Error — check API.";outEl.classList.add('show');}
+  loadEl.style.display='none';
+}
+
+/* ── ANALYSE ── */
+async function analyseNext(){
+  for(const r of reqs){
+    if(!r.analysis){
+      await analyse(r);
+      updateCounts();
+      patchFrontCard(r);
+    }
+  }
+}
+async function analyse(req){
+  const msg=`Title: ${req.title}\nArea Path: ${req.area}\nUser Story: ${req.story}\nAcceptance Criteria: ${req.ac}`;
+  try{
+    const resp=await fetch(EP,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MDL,max_tokens:1000,system:SYS,messages:[{role:"user",content:msg}]})});
+    const data=await resp.json();
+    const txt=data.content.map(c=>c.text||"").join("").replace(/```json|```/g,"").trim();
+    req.analysis=JSON.parse(txt);
+  }catch(e){
+    req.analysis={score:"Fair",sf_feasibility:"Config",sf_note:"Analysis unavailable.",issues:[{type:"warn",text:"Could not reach AI — review manually."}],rewritten_ac:""};
+  }
+}
+
+/* ── LIST VIEW (pile / done) ── */
+function renderList(tab){
+  const c=document.getElementById('list-container');
+  const items=reqs.filter(r=>statuses[r.id]===tab&&(!r.analysis||r.analysis.score!=='Good'));
+  if(!items.length){c.innerHTML=`<div class="empty"><h3>${tab==='pile'?'Review later pile is empty.':'No items marked done yet.'}</h3></div>`;return;}
+  c.innerHTML=items.map(r=>{
+    const a=r.analysis;
+    const sc=a?(a.score==='Poor'?'s-poor':'s-fair'):'';
+    return`<div class="list-card">
+      <div class="list-card-info">
+        <div class="lc-id">${esc(r.id)} ${a?`<span class="score-pill ${sc}" style="font-size:10px;">${a.score}</span>`:''} ${dupMap[r.id]?'<span style="color:#8A5700;font-size:11px;">⚠ dup</span>':''}</div>
+        <div class="lc-title">${esc(r.title||r.story.substring(0,80))}</div>
+        <div class="lc-area">${esc(r.area)} · ${esc(getOwner(r.area))}</div>
+      </div>
+      <div class="btn-row" style="flex-shrink:0;">
+        ${tab==='pile'?`<button class="btn btn-success btn-sm" onclick="markFromList('${r.id}','done')">✓ Done</button>`:''}
+        <button class="btn btn-ghost btn-sm" onclick="markFromList('${r.id}','pending')">↩ Queue</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function markFromList(id,state){
+  statuses[id]=state;
+  updateCounts();
+  if(currentTab==='pile') renderList('pile');
+  else renderList('done');
+}
+
+function resetAll(){
+  reqs=[];statuses={};dupMap={};queue=[];qIdx=0;currentTab='review';activeFilters={owner:'',area:'',sf:''};
+  document.getElementById('review-section').style.display='none';
+  document.getElementById('input-section').style.display='block';
+  document.getElementById('pasteInput').value='';
+  document.getElementById('csvFile').value='';
+}
+</script>
+</body>
+</html>
